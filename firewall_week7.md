@@ -4,10 +4,10 @@ by Jeremy Nalbone
 ## Service Inventory
 | Service | Interface | Port/Protocol | Rule Created |
 |---------|-----------|---------------|--------------|
-| SSH | ens19 | 22/tcp | [Yes] |
-| ICMP | ens19 | ICMP | [Yes] |
-| DHCP | ens20 | 67/udp | [Yes] |
-| DNS | ens20 | 53/udp + 53/tcp | [Yes] |
+| SSH | ens19 | 22/tcp | [Yes/No] |
+| ICMP | ens19 | ICMP | [Yes/No] |
+| DHCP | ens20 | 67/udp | [Yes/No] |
+| DNS | ens20 | 53/udp + 53/tcp | [Yes/No] |
 
 ## UFW Default Policies
 - Incoming: [allow]
@@ -24,11 +24,11 @@ sudo ufw allow in on ens20 to any port 67 proto udp
 - Ping server: [Success]
 - nslookup server1.ai.local 10.0.10.10: [Success]
 - DHCP rule present: [Yes]
-- Port 80 curl test: [Allowed]
+- Port 80 curl test: [Blocked/Allowed]
 
 ## Notes
 - UFW active: [Yes]
-- Existing services preserved: [Yes]
+- Existing services preserved: [Yes/No]
 
 my terminal activity shown below:
 
